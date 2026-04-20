@@ -5,7 +5,12 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(options =>
+{
+    // Mengabaikan siklus referensi agar data JSON tidak berulang terus menerus
+    options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+});
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddEndpointsApiExplorer();
@@ -27,11 +32,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 // 2. Ganti UseMySQL menjadi UseSqlite
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
-builder.Services.AddControllers().AddJsonOptions(options =>
-{
-    // Mengabaikan siklus referensi agar data JSON tidak berulang (Infinite Loop)
-    options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
-});
+
 
 var app = builder.Build();
 

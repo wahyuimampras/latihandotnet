@@ -46,7 +46,6 @@ public class ProductController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Product>> Post([FromForm] Product newProduct, IFormFile? imageFile)
     {
-        // Jika ada file gambar, proses penyimpanannya
         if (imageFile != null)
         {
             var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images");
@@ -59,15 +58,13 @@ public class ProductController : ControllerBase
             {
                 await imageFile.CopyToAsync(stream);
             }
-
-            // Set URL gambar yang bisa diakses publik
             newProduct.ImageUrl = $"http://localhost:5114/images/{fileName}";
         }
 
         _context.Products.Add(newProduct);
         await _context.SaveChangesAsync();
 
-        // Reload data agar ProductCategory ikut terbawa saat response
+        // SANGAT PENTING: Ambil info kategori agar Angular tidak dapet null di tabel
         await _context.Entry(newProduct).Reference(p => p.ProductCategory).LoadAsync();
 
         return CreatedAtAction(nameof(GetById), new { id = newProduct.Id }, newProduct);
