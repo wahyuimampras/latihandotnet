@@ -10,5 +10,5 @@ public class Product
     // Relasi ke Category
 // Foreign Key ke ProductCategory
     public int ProductCategoryId { get; set; }
-    public ProductCategory ProductCategory { get; set; }
+    public ProductCategory? ProductCategory { get; set; }
 }

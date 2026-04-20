@@ -46,28 +46,29 @@ public class ProductController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Product>> Post([FromForm] Product newProduct, IFormFile? imageFile)
     {
+        // Jika ada file gambar, proses penyimpanannya
         if (imageFile != null)
         {
-            // 1. Tentukan folder penyimpanan (wwwroot/images)
             var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images");
             if (!Directory.Exists(folderPath)) Directory.CreateDirectory(folderPath);
 
-            // 2. Buat nama file unik agar tidak bentrok
             var fileName = Guid.NewGuid().ToString() + Path.GetExtension(imageFile.FileName);
             var filePath = Path.Combine(folderPath, fileName);
 
-            // 3. Simpan file fisik ke folder
             using (var stream = new FileStream(filePath, FileMode.Create))
             {
                 await imageFile.CopyToAsync(stream);
             }
 
-            // 4. Simpan URL-nya ke database (misal: http://localhost:5114/images/namafile.jpg)
+            // Set URL gambar yang bisa diakses publik
             newProduct.ImageUrl = $"http://localhost:5114/images/{fileName}";
         }
 
         _context.Products.Add(newProduct);
         await _context.SaveChangesAsync();
+
+        // Reload data agar ProductCategory ikut terbawa saat response
+        await _context.Entry(newProduct).Reference(p => p.ProductCategory).LoadAsync();
 
         return CreatedAtAction(nameof(GetById), new { id = newProduct.Id }, newProduct);
     }

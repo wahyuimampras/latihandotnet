@@ -124,3 +124,5 @@ D:\SKILL UPGRADE\DOT NET ANGULAR\latihan\TaskManager.API\bin\Debug\net10.0\Npgsq
 D:\SKILL UPGRADE\DOT NET ANGULAR\latihan\TaskManager.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 D:\SKILL UPGRADE\DOT NET ANGULAR\latihan\TaskManager.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 D:\SKILL UPGRADE\DOT NET ANGULAR\latihan\TaskManager.API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\SKILL UPGRADE\DOT NET ANGULAR\latihan\TaskManager.API\bin\Debug\net10.0\TaskManager.API.staticwebassets.runtime.json
+D:\SKILL UPGRADE\DOT NET ANGULAR\latihan\TaskManager.API\obj\Debug\net10.0\TaskManager.API.sourcelink.json
